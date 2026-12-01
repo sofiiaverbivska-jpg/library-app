@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="glass-card">
+            <h2 class="mb-4 fw-bold text-center">
+                <i class="bi bi-plus-circle text-primary me-2"></i>{{ action }} книгу
+            </h2>
+            <form method="POST">
+                <div class="mb-4">
+                    <label class="form-label fw-medium">Назва книги</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-book"></i></span>
+                        <input type="text" name="title" class="form-control" value="{{ book.title if book else '' }}" placeholder="Введіть назву..." required>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-medium">Автор</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" name="author" class="form-control" value="{{ book.author if book else '' }}" placeholder="Введіть автора..." required>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 mt-5">
+                    <button type="submit" class="btn btn-primary btn-lg"><i class="bi bi-check-lg me-2"></i>Зберегти</button>
+                    <a href="{{ url_for('index') }}" class="btn btn-light btn-lg">Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

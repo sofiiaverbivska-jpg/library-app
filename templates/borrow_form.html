@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="glass-card">
+            <h2 class="mb-4 fw-bold text-center">
+                <i class="bi bi-box-arrow-right text-warning me-2"></i>Видати книгу
+            </h2>
+            
+            <div class="p-3 mb-4 rounded" style="background-color: #f8fafc; border-left: 4px solid #4f46e5;">
+                <h5 class="mb-1 fw-bold">{{ book.title }}</h5>
+                <p class="text-muted mb-0"><i class="bi bi-person me-1"></i>{{ book.author }}</p>
+            </div>
+
+            <form method="POST">
+                <div class="mb-4">
+                    <label class="form-label fw-medium">Ім'я читача</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                        <input type="text" name="reader_name" class="form-control" placeholder="Прізвище та ім'я" required>
+                    </div>
+                </div>
+                <div class="d-grid gap-2 mt-5">
+                    <button type="submit" class="btn btn-warning text-dark fw-bold btn-lg"><i class="bi bi-check-lg me-2"></i>Підтвердити видачу</button>
+                    <a href="{{ url_for('index') }}" class="btn btn-light btn-lg">Скасувати</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
